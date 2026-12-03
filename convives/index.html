@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="nx-build" content="11301253">
+<meta name="nx-build" content="12031230">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F6F54">
 <meta name="description" content="Convives · Dúplex de 3 y 4 ambientes en Ituzaingó Norte. Maqueta 3D, disponibilidad y consulta por WhatsApp.">
@@ -101,9 +101,68 @@ h2.sec{margin:6px 0 0;font:800 19px var(--display)}
 .gal img{display:block}.hero .rnd{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 </style>
 
+<style>
+/* NEXOS · Convives premium: barra superior (clima, dólar, novedades) */
+.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+.ctop{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:15;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 10px 30px -12px rgba(22,34,29,.28)}
+.ctop .cb{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0;padding-left:2px}
+.ctop .cb img{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--line)}
+.ctop .cb b{font:800 15px var(--display);letter-spacing:-.01em;white-space:nowrap}
+.tp{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+.tp svg{width:17px;height:17px;flex:none}
+.tp .lb{font:700 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tp.wx{cursor:default}.tp.wx .clk{color:var(--mute);font-weight:600}
+.tp.bl{width:36px;padding:0;justify-content:center;position:relative}
+.tp.bl i{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:var(--sel);color:#fff;font:800 10px/17px var(--body);font-style:normal;text-align:center;border:2px solid var(--panel)}
+.tp.bl.new{border-color:var(--accent);color:var(--accent)}.tp.bl.new svg{animation:cvring 1.4s ease-in-out 2}
+@keyframes cvring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
+@media (max-width:460px){.ctop .cb b{display:none}.tp{padding:0 10px}}
+@media (max-width:370px){.tp.wx .clk{display:none}}
+@media (max-width:330px){.tp .lb{display:none}}
+/* acabado */
+.eyebrow{display:inline-flex;align-items:center;gap:8px}.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--accent)}
+h1{font-size:38px}
+.hero{border:0;box-shadow:0 22px 44px -22px rgba(22,34,29,.45)}
+.fact{border:0;box-shadow:0 1px 0 var(--line),0 8px 20px -14px rgba(22,34,29,.35)}
+.fact b{color:var(--accent)}
+.plan{border:0;box-shadow:0 1px 0 var(--line),0 14px 34px -20px rgba(22,34,29,.4)}
+.amen span{border-color:transparent;box-shadow:0 1px 0 var(--line)}
+/* novedades y dólar */
+.cvnt{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:35;width:min(528px,calc(100vw - 32px));box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 16px 36px rgba(0,0,0,.3);transition:.3s;cursor:pointer;border:0;text-align:left;font:600 14px var(--body)}
+.cvnt.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.cvnt small{display:block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.cvnt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cvnt svg{width:20px;height:20px;flex:none}
+.nvi2{padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nvi2 small{font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.nvi2 b{font:800 15.5px var(--display)}.nvi2 p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.nvi2 .vdel{align-self:flex-start;margin-top:4px}
+.nve2{padding:18px 14px;border-radius:14px;background:var(--bg);color:var(--mute);font-size:14px;line-height:1.5;text-align:center}
+.fxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fxs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px var(--body)}
+.fxs button b{font:800 16px var(--display);font-variant-numeric:tabular-nums}
+.fxs button small{font:600 11px var(--body);color:var(--mute)}
+.fxs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fxs button[aria-pressed=true] small{color:inherit;opacity:.7}
+.cvx{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.stx .cvx label{flex-direction:row;display:flex;align-items:center;gap:10px;font:700 12px var(--body);color:var(--mute)}
+.stx .cvx label span{width:46px;flex:none}
+.cvx input{flex:1;min-width:0;min-height:52px!important;font:800 20px var(--display)!important;font-variant-numeric:tabular-nums;background:var(--panel)!important}
+.cvsw{align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.cvsw svg{width:18px;height:18px}
+.fxq{display:flex;gap:6px;flex-wrap:wrap}.fxq button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 12.5px var(--body);cursor:pointer}
+.cfx{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:13px;color:var(--mute)}
+.cfx b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cfx button{border:0;background:none;color:var(--accent);font:700 13px var(--body);cursor:pointer;padding:4px 0;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="wrap">
+  <div class="ctop" role="toolbar" aria-label="Información en vivo">
+    <div class="cb"><img src="/convives/icon-192.png" alt=""><b>Convives</b></div>
+    <span class="tp wx" id="cwx" title="Clima en Ituzaingó"><span id="cwxi"></span><span id="cwxt">--°</span><span class="clk" id="cclk"></span></span>
+    <button class="tp" id="cfxb" aria-label="Cotización del dólar y conversor"><span class="lb">US$</span><span id="cfxv">Dólar</span></button>
+    <button class="tp bl" id="cbell" aria-label="Novedades de Convives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i id="cbn" hidden></i></button>
+  </div>
   <header>
     <span class="eyebrow">Complejo · Ituzaingó Norte</span>
     <h1>Convives<small>Dúplex de 3 y 4 ambientes a estrenar · Manuel Medina 1956</small></h1>
@@ -410,7 +469,7 @@ document.getElementById('q').addEventListener('input',e=>{apply();const n=+e.tar
 const API='https://nexos-mapas.diegoperezmartinez85.workers.dev',BID='convives';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D={st:{},pr:{},sup:{},tp:{},lv:{},vt:{},vend:[]},V=[],VL=[],WA='',TOK=null,MODE=null,ONLY=false;
+let D={st:{},pr:{},sup:{},tp:{},lv:{},vt:{},vend:[],news:[]},V=[],VL=[],WA='',TOK=null,MODE=null,ONLY=false;
 const qs=new URLSearchParams(location.search);
 function tok(){try{const t=JSON.parse(localStorage.getItem('lrs_tok')||'null');if(t&&t.exp>Date.now()+60e3)return t.token}catch(e){}return null}
 const INP=location.pathname.startsWith('/panel/');TOK=tok();const ADM=(qs.has('panel')||INP)&&!!TOK;
@@ -619,9 +678,75 @@ setInterval(flush,600000);
 
 /* ---------- carga ---------- */
 async function load(){try{const [c,l]=await Promise.all([fetch(API+'/data?b='+BID).then(r=>r.json()),fetch(API+'/data?b=lasrosas').then(r=>r.json())]);
- D=Object.assign({st:{},pr:{},sup:{},tp:{},lv:{},vt:{},vend:[]},c||{});VL=(l&&l.vend)||[];mergeV();WA=(l&&l.wa)||'';}catch(e){}
- paintAll();if(cur)open(cur.n)}
-paintAll();load();
+ D=Object.assign({st:{},pr:{},sup:{},tp:{},lv:{},vt:{},vend:[],news:[]},c||{});VL=(l&&l.vend)||[];mergeV();WA=(l&&l.wa)||'';}catch(e){}
+ paintAll();if(cur)open(cur.n);nvPaint();nvToast()}
+/* ---------- barra superior: hora, clima, dólar y novedades ---------- */
+const TZ='America/Argentina/Buenos_Aires',nf=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
+const lsg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const hourAR=()=>+new Date().toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:TZ});
+const WXP={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.7 4.4 4.4 0 0 0 7 18.5z"/>',psun:'<path d="M9 3.2v1.6M3.4 8.6H5M4.9 4.6l1.1 1.1M13.1 4.6 12 5.7"/><path d="M6.4 11.3a3.4 3.4 0 0 1 6-2.5"/><path d="M9 20h8.5a3.6 3.6 0 0 0 .5-7.15A4.9 4.9 0 0 0 8.7 13.2 3.4 3.4 0 0 0 9 20z"/>',fog:'<path d="M7 13.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 7.2 6.8 3.4 3.4 0 0 0 7 13.5z"/><path d="M4 17h16M7 20.5h10"/>',rain:'<path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 7.2 7.8 3.4 3.4 0 0 0 7 14.5z"/><path d="M8.5 17.5 7.5 20.5M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',storm:'<path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 7.2 7.8 3.4 3.4 0 0 0 7 14.5z"/><path d="m12.5 15.5-2 3.5h3l-2 3.5"/>'};
+const WXK=c=>c===0?'sun':(c===1||c===2)?'psun':c===3?'cloud':(c===45||c===48)?'fog':(c===82||c>=95)?'storm':((c>=51&&c<=67)||(c>=80&&c<=86)||(c>=71&&c<=77))?'rain':'cloud';
+const wxSvg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+WXP[k]+'</svg>';
+const wxIcon=c=>{const h=hourAR();return wxSvg((h>=20||h<6)&&c<=2?'moon':WXK(c))};
+function tick(){try{$('cclk').textContent=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:TZ})}catch(e){}}
+function wxPaint(w){if(!w)return;$('cwxi').innerHTML=wxIcon(w[0]);$('cwxt').textContent=w[1]+'°';$('cwx').title='Ituzaingó · '+w[1]+'°'}
+async function clima(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.636&longitude=-58.672&current=temperature_2m,weather_code&timezone=America%2FArgentina%2FBuenos_Aires');const c=(await r.json()).current;if(!c)return;const w=[c.weather_code,Math.round(c.temperature_2m)];lss('cv_wx',w);wxPaint(w)}catch(e){}}
+{const w=lsg('cv_wx',null);if(w)wxPaint(w);else $('cwxi').innerHTML=wxSvg(hourAR()>=20||hourAR()<6?'moon':'sun')}
+tick();setInterval(tick,20000);clima();setInterval(clima,900000);
+
+/* dólar (DolarApi, sin clave) */
+const FXN={blue:'Blue',oficial:'Oficial',bolsa:'MEP'};let FX=lsg('cv_fx',null),FXK=lsg('cv_fxk','blue');if(!FXN[FXK])FXK='blue';
+const fxRate=()=>FX&&FX.r[FXK]?FX.r[FXK].v:0;
+const usdOf=s=>{const t=String(s||'');if(!/us|u\$s|dol|\d/i.test(t)||/consult|vendid/i.test(t))return 0;const n=+(t.replace(/[^\d]/g,''));return n>=1000&&n<1e8?n:0};
+function fxChip(){const r=fxRate();$('cfxv').textContent=r?'$'+nf.format(r):'Dólar';$('cfxb').querySelector('.lb').textContent=r?FXN[FXK]:'US$'}
+async function dolar(){try{const r=await fetch('https://dolarapi.com/v1/dolares',{cache:'no-store'});const a=await r.json();const o={t:Date.now(),r:{}};
+ (a||[]).forEach(x=>{if(FXN[x.casa]&&x.venta)o.r[x.casa]={c:+x.compra||0,v:+x.venta,f:x.fechaActualizacion||''}});if(Object.keys(o.r).length){FX=o;lss('cv_fx',o);fxChip();fxRefresh()}}catch(e){}}
+fxChip();dolar();setInterval(dolar,600000);
+const fromPrices=a=>{const v=U.filter(u=>ambOf(u)===a&&D.st[u.n]!=='v').map(u=>usdOf(D.pr[u.n]||DEF[a].pr)).filter(Boolean);return v.length?Math.min(...v):usdOf(DEF[a].pr)};
+let fxBox=null;
+function fxRefresh(){if(!fxBox||!fxBox.isConnected)return;const r=fxRate();
+ fxBox.querySelector('.fxs').innerHTML=Object.keys(FXN).map(k=>{const x=FX&&FX.r[k];return '<button data-k="'+k+'" aria-pressed="'+(k===FXK)+'">'+FXN[k]+'<b>'+(x?'$'+nf.format(x.v):'—')+'</b><small>'+(x&&x.c?'compra $'+nf.format(x.c):'venta')+'</small></button>'}).join('');
+ fxBox.querySelectorAll('.fxs button').forEach(b=>b.onclick=()=>{FXK=b.dataset.k;lss('cv_fxk',FXK);fxChip();fxRefresh();conv('u');if(cur)open(cur.n)});
+ const f=FX&&FX.r[FXK]&&FX.r[FXK].f?new Date(FX.r[FXK].f):(FX?new Date(FX.t):null);
+ fxBox.querySelector('.fxn').textContent=r?'Dólar '+FXN[FXK]+' (venta) · actualizado '+(f&&!isNaN(f)?f.toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:TZ}):'hoy')+' · Valores de referencia · Fuente: DolarApi':'No pudimos traer la cotización ahora. Probá de nuevo en un rato.'}
+function conv(from){if(!fxBox)return;const r=fxRate(),u=fxBox.querySelector('#fxu'),p=fxBox.querySelector('#fxp');if(!r)return;
+ const num=i=>+(i.value.replace(/[^\d]/g,''))||0;
+ if(from==='u'){const n=num(u);u.value=n?nf.format(n):'';p.value=n?nf.format(Math.round(n*r)):''}else{const n=num(p);p.value=n?nf.format(n):'';u.value=n?nf.format(Math.round(n/r)):''}}
+function openFx(amount){nt.classList.remove('on');const b=sheet('Dólar hoy y conversor');fxBox=b;
+ b.innerHTML='<div class="fxs" role="group" aria-label="Tipo de dólar"></div><div class="cvx"><label><span>US$</span><input id="fxu" inputmode="numeric" autocomplete="off" aria-label="Monto en dólares"></label><button class="cvsw" id="fxsw" aria-label="Escribir en pesos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button><label><span>$ ARS</span><input id="fxp" inputmode="numeric" autocomplete="off" aria-label="Monto en pesos"></label></div>'+
+ '<div class="fxq"><button data-a="'+fromPrices(3)+'">Dúplex 3 amb. · desde US$ '+nf.format(fromPrices(3))+'</button><button data-a="'+fromPrices(4)+'">Dúplex 4 amb. · desde US$ '+nf.format(fromPrices(4))+'</button></div><p class="note fxn"></p>';
+ fxRefresh();const u=b.querySelector('#fxu'),p=b.querySelector('#fxp');u.value=nf.format(amount||fromPrices(3));conv('u');
+ u.oninput=()=>conv('u');p.oninput=()=>conv('p');b.querySelector('#fxsw').onclick=()=>{p.focus();p.select()};
+ b.querySelectorAll('.fxq button').forEach(x=>x.onclick=()=>{u.value=nf.format(+x.dataset.a);conv('u')});
+ if(!FX||Date.now()-FX.t>300000)dolar()}
+$('cfxb').onclick=()=>openFx();
+/* precio en pesos dentro de la ficha */
+const fxLine=document.createElement('p');fxLine.className='cfx';fxLine.hidden=true;$('skv').after(fxLine);
+const oOpen2=open;open=function(n){oOpen2(n);const u=U.find(x=>x.n===n);if(!u)return;const st=D.st[n],usd=st==='v'||st==='r'?0:usdOf(D.pr[n]||DEF[ambOf(u)].pr),r=fxRate();
+ fxLine.hidden=!(usd&&r);if(usd&&r){fxLine.innerHTML='<span>≈ <b>$ '+nf.format(Math.round(usd*r))+'</b> al dólar '+FXN[FXK].toLowerCase()+'</span><button>Convertir</button>';fxLine.querySelector('button').onclick=()=>openFx(usd)}};
+
+/* novedades */
+const KS='cv_nv_seen',nvList=()=>Array.isArray(D.news)?D.news:[];
+const fdate=d=>{try{return new Date(d).toLocaleDateString('es-AR',{day:'numeric',month:'long',timeZone:TZ})}catch(e){return ''}};
+function nvPaint(){const L=nvList(),seen=lsg(KS,''),un=ADM?0:L.filter(n=>n.d>seen).length,b=$('cbn');b.hidden=!un;b.textContent=un>9?'9+':un;$('cbell').classList.toggle('new',!!un)}
+function openNews(){const b=sheet('Novedades de Convives');const draw=()=>{const L=nvList();
+ b.innerHTML=(ADM?'<div class="grp"><b>Publicar una novedad</b><small>Avance de obra, unidades nuevas, horarios del showroom. Aparece al instante en el mapa con aviso.</small><label>Título<input id="nvt2" maxlength="90" placeholder="Ej. Terminamos la losa del módulo 3"></label><label>Detalle<textarea id="nvx2" maxlength="700" placeholder="Opcional"></textarea></label><button class="btn p" id="nvp2">Publicar</button></div>':'')+
+ (L.length?L.map(n=>'<div class="nvi2"><small>'+esc(fdate(n.d))+'</small>'+(n.t?'<b>'+esc(n.t)+'</b>':'')+(n.x?'<p>'+esc(n.x).replace(/\n/g,'<br>')+'</p>':'')+(ADM?'<button class="vdel" data-id="'+esc(n.id)+'">Borrar</button>':'')+'</div>').join(''):'<div class="nve2">Todavía no hay novedades. Acá vas a ver los avances de obra y las unidades nuevas apenas se publiquen.</div>');
+ if(ADM){$('nvp2').onclick=()=>{const t=$('nvt2').value.trim().slice(0,90),x=$('nvx2').value.trim().slice(0,700);if(!t&&!x){$('nvt2').focus();return}
+   D.news=[{id:'n'+Math.random().toString(36).slice(2,9),t,x,d:new Date().toISOString()}].concat(L).slice(0,30);save('Novedad publicada');toast('Novedad publicada');draw();nvPaint()};
+  b.querySelectorAll('.vdel').forEach(x=>x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='¿Borrar?';setTimeout(()=>{x.classList.remove('sure');x.textContent='Borrar'},3000);return}
+   const prev=nvList().slice();D.news=prev.filter(n=>n.id!==x.dataset.id);save('Novedad borrada');draw();nvPaint();toast('Novedad borrada',()=>{D.news=prev;save('Novedad restaurada');draw();nvPaint()})})}};
+ draw();if(!ADM&&nvList()[0]){lss(KS,nvList()[0].d);nvPaint();nt.classList.remove('on')}}
+$('cbell').onclick=openNews;
+if(ADM){const ab2=document.querySelector('.cvbar .ab2');if(ab2){const nb=document.createElement('button');nb.textContent='Novedades';nb.onclick=openNews;ab2.insertBefore(nb,ab2.firstChild)}}
+const nt=document.createElement('button');nt.className='cvnt';nt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span><small>Novedad de Convives</small></span>';nt.onclick=openNews;document.body.appendChild(nt);
+let toasted=false;function nvToast(){const L=nvList();if(toasted||ADM||!L.length||L[0].d<=lsg(KS,''))return;toasted=true;
+ setTimeout(()=>{if(document.querySelector('.stx,#sheet.open'))return;nt.querySelector('span').innerHTML='<small>Novedad de Convives</small>'+esc(L[0].t||L[0].x.slice(0,70));nt.classList.add('on');setTimeout(()=>nt.classList.remove('on'),8000)},1800)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){clima();if(FX&&Date.now()-FX.t>600000)dolar()}});
+
+paintAll();load();nvPaint();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ADM)load()});
 })();
 
 </script>
@@ -685,5 +810,5 @@ paintAll();load();
   if (ios) setTimeout(function t() { if (C.busy && C.busy()) { setTimeout(t, 3000); return; } iosText(); show(); }, C.delayIos || 20000);
 })();
 </script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})})</script>
-<script>(function(){var B='11301253';try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.update()})})}catch(e){}var shown=false;function show(v){if(shown)return;shown=true;var d=document.createElement('button');d.type='button';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:#facc15;color:#1c1600;font:700 15px -apple-system,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;max-width:calc(100vw - 32px)';d.innerHTML='<span style=\"white-space:nowrap\">Hay una versión nueva</span><span style="background:#1c1600;color:#facc15;border-radius:9px;padding:6px 10px;font-size:13px">Actualizar</span>';d.onclick=function(){var q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q.toString())};document.body.appendChild(d)}function chk(){fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<meta name="nx-build" content="([0-9]+)"/);if(m&&m[1]!==B)show(m[1])}).catch(function(){})}chk();setInterval(function(){if(document.visibilityState==='visible')chk()},120000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})()</script><script>(function(){var t=document.getElementById('gtrack');if(!t)return;var n=t.children.length,d=document.getElementById('gdots'),cap=document.querySelector('.hero .cap span');for(var i=0;i<n;i++)d.appendChild(document.createElement('i'));function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function upd(){var c=cur();[].forEach.call(d.children,function(x,i){x.classList.toggle('on',i===c)});if(cap)cap.textContent='Render del proyecto · '+(c+1)+' de '+n}t.addEventListener('scroll',function(){clearTimeout(t._s);t._s=setTimeout(upd,60)},{passive:true});function go(k){t.scrollTo({left:((cur()+k+n)%n)*t.clientWidth,behavior:'smooth'})}document.getElementById('gp').onclick=function(){go(-1)};document.getElementById('gn').onclick=function(){go(1)};t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});upd()})()</script></body>
+<script>(function(){var B='12031230';try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.update()})})}catch(e){}var shown=false;function show(v){if(shown)return;shown=true;var d=document.createElement('button');d.type='button';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:#facc15;color:#1c1600;font:700 15px -apple-system,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;max-width:calc(100vw - 32px)';d.innerHTML='<span style=\"white-space:nowrap\">Hay una versión nueva</span><span style="background:#1c1600;color:#facc15;border-radius:9px;padding:6px 10px;font-size:13px">Actualizar</span>';d.onclick=function(){var q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q.toString())};document.body.appendChild(d)}function chk(){fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<meta name="nx-build" content="([0-9]+)"/);if(m&&m[1]!==B)show(m[1])}).catch(function(){})}chk();setInterval(function(){if(document.visibilityState==='visible')chk()},120000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})()</script><script>(function(){var t=document.getElementById('gtrack');if(!t)return;var n=t.children.length,d=document.getElementById('gdots'),cap=document.querySelector('.hero .cap span');for(var i=0;i<n;i++)d.appendChild(document.createElement('i'));function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function upd(){var c=cur();[].forEach.call(d.children,function(x,i){x.classList.toggle('on',i===c)});if(cap)cap.textContent='Render del proyecto · '+(c+1)+' de '+n}t.addEventListener('scroll',function(){clearTimeout(t._s);t._s=setTimeout(upd,60)},{passive:true});function go(k){t.scrollTo({left:((cur()+k+n)%n)*t.clientWidth,behavior:'smooth'})}document.getElementById('gp').onclick=function(){go(-1)};document.getElementById('gn').onclick=function(){go(1)};t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});upd()})()</script></body>
 </html>
